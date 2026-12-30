@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --page: #F4F8FF;
+  --surface: #FFFFFF;
+  --fg: #071426;
+  --muted: #4A5B73;
+  --brand: #0891B2;
+}
+
+.dark {
+  --page: #071426;
+  --surface: #10243D;
+  --fg: #F4F8FF;
+  --muted: #B5C4D8;
+  --brand: #00D9FF;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--page);
+  color: var(--fg);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
